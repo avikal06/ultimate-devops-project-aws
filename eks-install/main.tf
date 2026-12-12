@@ -7,11 +7,11 @@ terraform {
   }
 
   backend "s3" {
-    bucket         = "demo-terraform-eks-state-bucket-avi"
-    key            = "terraform.tfstate"
-    region         = "us-west-2"
-    dynamodb_table = "terraform-eks-state-lock"
-    encrypt        = true
+    bucket       = "demo-terraform-eks-state-s3-bucket-avi"
+    key          = "terraform.tfstate"
+    region       = "us-west-2"
+    use_lockfile = true
+    encrypt      = true
   }
 }
 
